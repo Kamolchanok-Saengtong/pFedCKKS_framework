@@ -23,7 +23,12 @@ and compare against a no-HE baseline.
 ## Layout
 
 ```
-experiments/   FL training scripts: {fedper,ditto,fine_tuning}/{femnist,celebA,sentiment}.py
+pfl_he/        shared package (all the logic, written once)
+  config.py      CLI + results-folder layout        registry.py   per-experiment defaults and quirks
+  he.py          CKKS context, encrypt / decrypt    strategies.py encrypted + plain FedAvg servers
+  datasets/      FEMNIST, CelebA, Sentiment140: partitioning, models, loaders
+  algorithms/    FedFinetune, Ditto, FedPer clients     runner.py   builds and launches the simulation
+experiments/   thin entry points, one per (algorithm, dataset): {fedper,ditto,fine_tuning}/{femnist,celebA,sentiment}.py
 scripts/       shell runners (sweeps over seeds / primes, SLURM job, completeness checks)
 analysis/      result parsing, error/accuracy/runtime tables, microbenchmarks, plots
 notebooks/     original exploratory notebooks (the .py scripts were exported from these)
@@ -73,6 +78,7 @@ Scripts in `analysis/` read from `$PFL_RESULTS_BASE`:
 
 ## Notes
 
-- The three algorithm folders share a lot of duplicated code (HE helpers, data loading).
-  Consolidating them into a shared package is future work.
-- Scripts were exported from notebooks, so some contain leftover commented-out code.
+- Each entry point is ~10 lines and calls `pfl_he.runner.main(algo, dataset)`; the command line is unchanged
+  (`--he --poly --outer --middle_prime --seed --float_16 --num_rounds --results_base --exp_name`, plus `--device cpu|gpu`).
+- Defaults and small behavioural differences between the original scripts are kept on purpose and listed in
+  `pfl_he/registry.py`; see `docs/REPRODUCIBILITY_NOTES.md` before comparing algorithms.
