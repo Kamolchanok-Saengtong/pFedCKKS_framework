@@ -32,7 +32,6 @@ experiments/   thin entry points, one per (algorithm, dataset): {fedper,ditto,fi
 scripts/       shell runners (sweeps over seeds / primes, SLURM job, completeness checks)
 analysis/      result parsing, error/accuracy/runtime tables, microbenchmarks, plots
 notebooks/     original exploratory notebooks (the .py scripts were exported from these)
-docs/figures/  figures used in the paper
 legacy/        early prototypes kept for reference (not used by the current runs)
 ```
 
