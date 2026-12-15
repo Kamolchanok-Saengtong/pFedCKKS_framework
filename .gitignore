@@ -1,0 +1,27 @@
+# Experiment outputs and data (large; keep out of git)
+results/
+logs/
+data/
+client_states/
+*_experiments_logs/
+results_*/
+*.log
+embs.json
+model_dump.json
+
+# Python / env
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Editor junk
+*.swp
+*.swn
+*.swo
+.DS_Store
+
+# Backup of the pre-refactor layout
+_original_backup/
+_other/
